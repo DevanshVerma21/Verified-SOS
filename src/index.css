@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-primary-dark text-white font-sans;
+  }
+  
+  * {
+    @apply box-border;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary-coral to-primary-magenta text-white font-semibold py-3 px-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-secondary {
+    @apply bg-white/10 backdrop-blur-sm text-white font-medium py-2 px-4 rounded-xl hover:bg-white/20 transition-all duration-200;
+  }
+  
+  .card {
+    @apply bg-white/5 backdrop-blur-md rounded-2xl p-6 shadow-xl border border-white/10;
+  }
+  
+  .input-field {
+    @apply bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-primary-coral transition-all;
+  }
+}
+
+/* Leaflet map styling */
+.leaflet-container {
+  @apply rounded-2xl;
+  font-family: 'Inter', sans-serif;
+}
+
+.leaflet-popup-content-wrapper {
+  @apply bg-primary-dark text-white rounded-xl;
+}
+
+.leaflet-popup-tip {
+  @apply bg-primary-dark;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-white/5;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-white/20 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-white/30;
+}
+
+/* Pulse animation for SOS button */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255, 90, 99, 0.5), 0 0 40px rgba(255, 90, 99, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(255, 90, 99, 0.8), 0 0 60px rgba(255, 90, 99, 0.5);
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
