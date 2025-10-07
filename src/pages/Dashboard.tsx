@@ -56,22 +56,22 @@ const Dashboard = () => {
   return (
     <div className="h-screen flex flex-col">
       {/* Header */}
-      <div className="bg-white/5 border-b border-white/10 p-4">
+      <div className="bg-white/5 border-b border-white/10 p-3 sm:p-4">
         <div className="container mx-auto">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
             <div>
-              <h1 className="font-display font-bold text-2xl text-white">
+              <h1 className="font-display font-bold text-xl sm:text-2xl text-white">
                 {user?.role === 'requester' ? 'My Alerts' : 'Emergency Dashboard'}
               </h1>
-              <p className="text-white/60 text-sm">{sortedAlerts.length} active alerts</p>
+              <p className="text-white/60 text-xs sm:text-sm">{sortedAlerts.length} active alerts</p>
             </div>
             
-            <div className="flex items-center gap-3 flex-wrap">
+            <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
               {/* Filter */}
               <select
                 value={filterType}
                 onChange={(e) => setFilterType(e.target.value as Alert['type'] | 'all')}
-                className="input-field text-sm"
+                className="input-field text-xs sm:text-sm flex-1 sm:flex-initial min-w-[120px]"
               >
                 <option value="all">All Types</option>
                 <option value="medical">Medical</option>
@@ -81,10 +81,10 @@ const Dashboard = () => {
               </select>
 
               {/* View Toggle */}
-              <div className="flex gap-2">
+              <div className="flex gap-1.5 sm:gap-2">
                 <button
                   onClick={() => setView('map')}
-                  className={`px-4 py-2 rounded-xl transition-all ${
+                  className={`px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm rounded-xl transition-all ${
                     view === 'map' ? 'bg-primary-coral text-white' : 'bg-white/5 text-white/70'
                   }`}
                 >
@@ -92,7 +92,7 @@ const Dashboard = () => {
                 </button>
                 <button
                   onClick={() => setView('list')}
-                  className={`px-4 py-2 rounded-xl transition-all ${
+                  className={`px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm rounded-xl transition-all ${
                     view === 'list' ? 'bg-primary-coral text-white' : 'bg-white/5 text-white/70'
                   }`}
                 >
@@ -121,33 +121,33 @@ const Dashboard = () => {
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="absolute bottom-4 left-4 right-4 md:left-auto md:right-4 md:w-96 card"
+                className="absolute bottom-3 sm:bottom-4 left-3 right-3 sm:left-4 sm:right-4 md:left-auto md:right-4 md:w-96 card max-h-[50vh] overflow-y-auto"
               >
-                <div className="flex items-start justify-between mb-3">
-                  <div>
-                    <h3 className="font-bold text-white capitalize">{selectedAlert.type} Emergency</h3>
-                    <p className="text-white/60 text-sm">{selectedAlert.userName}</p>
+                <div className="flex items-start justify-between mb-2 sm:mb-3">
+                  <div className="flex-1 min-w-0">
+                    <h3 className="font-bold text-white capitalize text-sm sm:text-base">{selectedAlert.type} Emergency</h3>
+                    <p className="text-white/60 text-xs sm:text-sm truncate">{selectedAlert.userName}</p>
                   </div>
-                  <button onClick={() => setSelectedAlert(null)} className="text-white/60 hover:text-white">
-                    <X className="w-5 h-5" />
+                  <button onClick={() => setSelectedAlert(null)} className="text-white/60 hover:text-white flex-shrink-0 ml-2">
+                    <X className="w-4 h-4 sm:w-5 sm:h-5" />
                   </button>
                 </div>
                 
                 {selectedAlert.description && (
-                  <p className="text-white/80 text-sm mb-3">{selectedAlert.description}</p>
+                  <p className="text-white/80 text-xs sm:text-sm mb-2 sm:mb-3 line-clamp-3">{selectedAlert.description}</p>
                 )}
                 
-                <div className="flex items-center gap-4 mb-4 text-sm text-white/60">
-                  <span>{formatTimestamp(selectedAlert.timestamp)}</span>
-                  <span>{formatDistance(calculateDistance(userLocation, selectedAlert.location))}</span>
+                <div className="flex items-center gap-2 sm:gap-4 mb-3 sm:mb-4 text-xs sm:text-sm text-white/60 flex-wrap">
+                  <span className="truncate">{formatTimestamp(selectedAlert.timestamp)}</span>
+                  <span className="whitespace-nowrap">{formatDistance(calculateDistance(userLocation, selectedAlert.location))}</span>
                 </div>
 
                 {user?.role !== 'requester' && selectedAlert.status === 'active' && (
                   <div className="flex gap-2">
-                    <button onClick={() => handleAccept(selectedAlert)} className="btn-primary flex-1">
+                    <button onClick={() => handleAccept(selectedAlert)} className="btn-primary flex-1 text-xs sm:text-sm py-2">
                       Accept
                     </button>
-                    <a href={`tel:${selectedAlert.userName}`} className="btn-secondary">
+                    <a href={`tel:${selectedAlert.userName}`} className="btn-secondary p-2">
                       <Phone className="w-4 h-4" />
                     </a>
                   </div>
@@ -155,10 +155,10 @@ const Dashboard = () => {
 
                 {selectedAlert.status === 'accepted' && selectedAlert.assignedTo === user?.id && (
                   <div className="flex gap-2">
-                    <button onClick={() => handleResolve(selectedAlert.id)} className="btn-primary flex-1">
+                    <button onClick={() => handleResolve(selectedAlert.id)} className="btn-primary flex-1 text-xs sm:text-sm py-2">
                       Mark Resolved
                     </button>
-                    <a href={`tel:${selectedAlert.userName}`} className="btn-secondary">
+                    <a href={`tel:${selectedAlert.userName}`} className="btn-secondary p-2">
                       <Phone className="w-4 h-4" />
                     </a>
                   </div>
@@ -167,7 +167,7 @@ const Dashboard = () => {
             )}
           </div>
         ) : (
-          <div className="h-full overflow-auto p-4">
+          <div className="h-full overflow-auto p-3 sm:p-4">
             <div className="container mx-auto max-w-4xl space-y-4">
               {sortedAlerts.map((alert) => (
                 <motion.div

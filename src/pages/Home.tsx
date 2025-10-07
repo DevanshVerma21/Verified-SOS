@@ -91,21 +91,21 @@ const Home = () => {
       {/* Content */}
       <div className="relative z-20 h-full flex flex-col">
         {/* Header Info */}
-        <div className="p-4 md:p-6">
+        <div className="p-3 sm:p-4 md:p-6">
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="card max-w-md"
+            className="card max-w-md mx-auto"
           >
-            <div className="flex items-start gap-3">
-              <div className="w-12 h-12 bg-gradient-to-r from-primary-coral to-primary-magenta rounded-xl flex items-center justify-center flex-shrink-0">
-                <AlertTriangle className="w-6 h-6 text-white" />
+            <div className="flex items-start gap-2 sm:gap-3">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-r from-primary-coral to-primary-magenta rounded-xl flex items-center justify-center flex-shrink-0">
+                <AlertTriangle className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
               </div>
               <div>
-                <h2 className="font-display font-bold text-xl text-white mb-1">
+                <h2 className="font-display font-bold text-lg sm:text-xl text-white mb-1">
                   Emergency Assistance
                 </h2>
-                <p className="text-white/70 text-sm">
+                <p className="text-white/70 text-xs sm:text-sm">
                   Hold the SOS button for 2 seconds to send an emergency alert to nearby verified responders.
                 </p>
               </div>
@@ -122,7 +122,7 @@ const Home = () => {
         </div>
 
         {/* SOS Button - Mobile Bottom, Desktop Bottom-Right */}
-        <div className="flex-1 flex items-end justify-center md:justify-end p-6 md:p-12 pointer-events-none">
+        <div className="flex-1 flex items-end justify-center md:justify-end p-4 sm:p-6 md:p-12 pointer-events-none">
           <motion.div
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
@@ -136,7 +136,30 @@ const Home = () => {
                   <circle
                     cx="50%"
                     cy="50%"
+                    r="70"
+                    className="sm:hidden"
+                    fill="none"
+                    stroke="rgba(255, 255, 255, 0.2)"
+                    strokeWidth="4"
+                  />
+                  <circle
+                    cx="50%"
+                    cy="50%"
+                    r="70"
+                    className="sm:hidden"
+                    fill="none"
+                    stroke="url(#gradient)"
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                    strokeDasharray={`${2 * Math.PI * 70}`}
+                    strokeDashoffset={`${2 * Math.PI * 70 * (1 - holdProgress / 100)}`}
+                    style={{ transition: 'stroke-dashoffset 0.1s linear' }}
+                  />
+                  <circle
+                    cx="50%"
+                    cy="50%"
                     r="95"
+                    className="hidden sm:block"
                     fill="none"
                     stroke="rgba(255, 255, 255, 0.2)"
                     strokeWidth="4"
@@ -145,6 +168,7 @@ const Home = () => {
                     cx="50%"
                     cy="50%"
                     r="95"
+                    className="hidden sm:block"
                     fill="none"
                     stroke="url(#gradient)"
                     strokeWidth="4"
@@ -169,14 +193,14 @@ const Home = () => {
                 onMouseLeave={handleSOSEnd}
                 onTouchStart={handleSOSStart}
                 onTouchEnd={handleSOSEnd}
-                className={`relative w-48 h-48 rounded-full bg-gradient-to-br from-primary-coral to-primary-magenta shadow-2xl flex flex-col items-center justify-center transition-all duration-300 ${
+                className={`relative w-36 h-36 sm:w-48 sm:h-48 rounded-full bg-gradient-to-br from-primary-coral to-primary-magenta shadow-2xl flex flex-col items-center justify-center transition-all duration-300 ${
                   isHolding ? 'scale-95' : 'scale-100 pulse-glow animate-pulse-sos'
                 }`}
                 aria-label="Hold to send SOS"
               >
-                <span className="font-display font-bold text-4xl text-white mb-2">SOS</span>
-                <span className="text-white/90 text-sm font-medium">Hold 2s</span>
-                <span className="text-white/70 text-xs mt-1">to Send</span>
+                <span className="font-display font-bold text-3xl sm:text-4xl text-white mb-1 sm:mb-2">SOS</span>
+                <span className="text-white/90 text-xs sm:text-sm font-medium">Hold 2s</span>
+                <span className="text-white/70 text-[10px] sm:text-xs mt-1">to Send</span>
               </button>
             </div>
             
@@ -185,11 +209,11 @@ const Home = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.4 }}
-              className="mt-4 text-center"
+              className="mt-3 sm:mt-4 text-center"
             >
-              <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-xl">
-                <MapPin className="w-4 h-4 text-primary-coral" />
-                <span className="text-white text-sm font-medium">
+              <div className="inline-flex items-center gap-1.5 sm:gap-2 bg-white/10 backdrop-blur-sm px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl">
+                <MapPin className="w-3 h-3 sm:w-4 sm:h-4 text-primary-coral flex-shrink-0" />
+                <span className="text-white text-[10px] sm:text-sm font-medium truncate max-w-[200px] sm:max-w-none">
                   Location: {userLocation.lat.toFixed(4)}, {userLocation.lng.toFixed(4)}
                 </span>
               </div>

@@ -64,7 +64,7 @@ const AdminLogin = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center p-3 sm:p-4 relative overflow-hidden">
       {/* Background gradient */}
       <div className="absolute inset-0 bg-gradient-to-br from-primary-coral/20 via-primary-dark to-primary-magenta/20" />
       
@@ -75,28 +75,28 @@ const AdminLogin = () => {
       >
         <div className="card">
           {/* Header */}
-          <div className="text-center mb-8">
+          <div className="text-center mb-6 sm:mb-8">
             <motion.div
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ delay: 0.2 }}
-              className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-primary-coral to-primary-magenta flex items-center justify-center"
+              className="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-3 sm:mb-4 rounded-full bg-gradient-to-br from-primary-coral to-primary-magenta flex items-center justify-center"
             >
-              <Shield className="w-10 h-10 text-white" />
+              <Shield className="w-8 h-8 sm:w-10 sm:h-10 text-white" />
             </motion.div>
-            <h1 className="text-3xl font-bold text-white mb-2">Verified SOS</h1>
-            <p className="text-white/60">Sign in to access your dashboard</p>
+            <h1 className="text-2xl sm:text-3xl font-bold text-white mb-2">Verified SOS</h1>
+            <p className="text-white/60 text-sm">Sign in to access your dashboard</p>
           </div>
 
           {/* Login Form */}
-          <form onSubmit={handleLogin} className="space-y-6">
+          <form onSubmit={handleLogin} className="space-y-4 sm:space-y-6">
             {/* Email */}
             <div>
-              <label className="block text-white/80 mb-2 text-sm font-medium">
+              <label className="block text-white/80 mb-2 text-xs sm:text-sm font-medium">
                 Email Address
               </label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-white/40" />
+                <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-white/40" />
                 <input
                   type="email"
                   value={email}

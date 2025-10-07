@@ -58,18 +58,18 @@ const Profile = () => {
 
   if (!isAuthenticated || !user) {
     return (
-      <div className="container mx-auto px-4 py-12 max-w-md">
+      <div className="container mx-auto px-3 sm:px-4 py-6 sm:py-12 max-w-md">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="card"
         >
-          <div className="text-center mb-6">
-            <div className="w-16 h-16 bg-gradient-to-r from-primary-coral to-primary-magenta rounded-full flex items-center justify-center mx-auto mb-4">
-              <Shield className="w-8 h-8 text-white" />
+          <div className="text-center mb-4 sm:mb-6">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-r from-primary-coral to-primary-magenta rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+              <Shield className="w-7 h-7 sm:w-8 sm:h-8 text-white" />
             </div>
-            <h2 className="font-display font-bold text-2xl text-white mb-2">Welcome to Verified SOS</h2>
-            <p className="text-white/60">Create an account or sign in to continue</p>
+            <h2 className="font-display font-bold text-xl sm:text-2xl text-white mb-2">Welcome to Verified SOS</h2>
+            <p className="text-white/60 text-sm">Create an account or sign in to continue</p>
           </div>
 
           <button
@@ -103,32 +103,32 @@ const Profile = () => {
   const trustScore = calculateTrustScore(user);
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-4xl">
+    <div className="container mx-auto px-3 sm:px-4 py-4 sm:py-8 max-w-4xl">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="space-y-6"
+        className="space-y-4 sm:space-y-6"
       >
         {/* Header */}
         <div className="card">
-          <div className="flex items-start justify-between">
-            <div className="flex items-start gap-4">
-              <div className="w-20 h-20 bg-gradient-to-r from-primary-coral to-primary-magenta rounded-full flex items-center justify-center text-2xl font-bold text-white">
+          <div className="flex items-start justify-between gap-3 sm:gap-4">
+            <div className="flex items-start gap-2 sm:gap-4 flex-1 min-w-0">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-gradient-to-r from-primary-coral to-primary-magenta rounded-full flex items-center justify-center text-xl sm:text-2xl font-bold text-white flex-shrink-0">
                 {user?.name.charAt(0).toUpperCase()}
               </div>
-              <div>
-                <h1 className="font-display font-bold text-2xl text-white mb-1">{user?.name}</h1>
-                <p className="text-white/60 capitalize">{user?.role}</p>
+              <div className="flex-1 min-w-0">
+                <h1 className="font-display font-bold text-lg sm:text-2xl text-white mb-1 truncate">{user?.name}</h1>
+                <p className="text-white/60 capitalize text-sm">{user?.role}</p>
                 <div className="flex items-center gap-2 mt-2">
-                  <Award className="w-4 h-4 text-yellow-400" />
-                  <span className="text-white text-sm">Trust Score: {trustScore}/10</span>
+                  <Award className="w-3 h-3 sm:w-4 sm:h-4 text-yellow-400 flex-shrink-0" />
+                  <span className="text-white text-xs sm:text-sm">Trust Score: {trustScore}/10</span>
                 </div>
               </div>
             </div>
 
             <button
               onClick={() => setIsEditing(!isEditing)}
-              className="btn-secondary"
+              className="btn-secondary text-xs sm:text-sm px-3 py-1.5 sm:px-4 sm:py-2 flex-shrink-0"
             >
               {isEditing ? 'Cancel' : 'Edit'}
             </button>
@@ -137,12 +137,12 @@ const Profile = () => {
 
         {/* Trust Score Details */}
         <div className="card">
-          <h3 className="font-bold text-white mb-4">Verification Status</h3>
-          <div className="space-y-3">
-            <div className="flex items-center justify-between p-3 bg-white/5 rounded-xl">
-              <div className="flex items-center gap-3">
-                <Phone className="w-5 h-5 text-white/60" />
-                <span className="text-white">Phone Verification</span>
+          <h3 className="font-bold text-white mb-3 sm:mb-4 text-sm sm:text-base">Verification Status</h3>
+          <div className="space-y-2 sm:space-y-3">
+            <div className="flex items-center justify-between p-2 sm:p-3 bg-white/5 rounded-xl">
+              <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
+                <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-white/60 flex-shrink-0" />
+                <span className="text-white text-xs sm:text-sm truncate">Phone Verification</span>
               </div>
               {user?.isPhoneVerified ? (
                 <div className="flex items-center gap-2 text-green-400">

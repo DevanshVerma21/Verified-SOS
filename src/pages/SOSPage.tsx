@@ -7,6 +7,9 @@ import { useAlerts } from '../contexts/AlertContext';
 import { useToast } from '../contexts/ToastContext';
 import { performTrustCheck, generateOTP, verifyOTP } from '../utils/trustUtils';
 import { getCurrentLocation } from '../utils/geoUtils';
+import { reverseGeocode } from '../utils/googleMapsConfig';
+import { getVolunteersNearLocation, getNGOsNearLocation } from '../utils/ngoData';
+import { sendAlertToResponders } from '../utils/smsService';
 import { Coordinates, Alert } from '../types';
 import Map from '../components/Map';
 
@@ -107,9 +110,10 @@ const SOSPage = () => {
     }
   };
 
-  const handleConfirm = () => {
+  const handleConfirm = async () => {
     if (!user) return;
 
+    // Create the alert
     createAlert({
       userId: user.id,
       userName: user.name,
@@ -121,39 +125,89 @@ const SOSPage = () => {
       trustScore: user.trustScore,
     });
 
-    showToast('SOS sent — help is on the way!', 'success');
+    // Get address for SMS
+    let address = `${userLocation.lat.toFixed(4)}, ${userLocation.lng.toFixed(4)}`;
+    try {
+      address = await reverseGeocode(userLocation.lat, userLocation.lng);
+    } catch (error) {
+      console.log('Could not get address, using coordinates');
+    }
+
+    // Find nearby responders (volunteers and NGOs within 5km)
+    const nearbyVolunteers = getVolunteersNearLocation(userLocation, 5);
+    const nearbyNGOs = getNGOsNearLocation(userLocation, 10);
+
+    // Prepare responder list with phone numbers
+    const responders = [
+      ...nearbyVolunteers.map(v => ({
+        phone: v.phone,
+        name: v.name,
+        role: 'Volunteer',
+      })),
+      ...nearbyNGOs.map(ngo => ({
+        phone: ngo.phone,
+        name: ngo.name,
+        role: 'NGO',
+      })),
+    ];
+
+    // Determine urgency based on alert type
+    const urgency = emergencyType === 'disaster' 
+      ? 'critical' 
+      : emergencyType === 'medical' 
+      ? 'high' 
+      : 'medium';
+
+    // Send SMS to all nearby responders
+    if (responders.length > 0) {
+      console.log(`📱 Sending SMS to ${responders.length} nearby responders...`);
+      await sendAlertToResponders(
+        {
+          type: emergencyType,
+          location: userLocation,
+          address,
+          urgency,
+        },
+        responders
+      );
+      showToast(`SOS sent! ${responders.length} responders notified via SMS`, 'success');
+    } else {
+      showToast('SOS sent — help is on the way!', 'success');
+      console.log('⚠️ No nearby responders found within 5km');
+    }
+
     navigate('/dashboard');
   };
 
   if (!user) return null;
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-4xl">
+    <div className="container mx-auto px-3 sm:px-4 py-4 sm:py-8 max-w-4xl">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="space-y-6"
+        className="space-y-4 sm:space-y-6"
       >
         {/* Header */}
         <div className="card">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="font-display font-bold text-2xl text-white mb-2">Send SOS Alert</h1>
-              <p className="text-white/60">Provide details to help responders assist you faster</p>
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex-1 min-w-0">
+              <h1 className="font-display font-bold text-xl sm:text-2xl text-white mb-1 sm:mb-2">Send SOS Alert</h1>
+              <p className="text-white/60 text-xs sm:text-sm">Provide details to help responders assist you faster</p>
             </div>
             <button
               onClick={() => navigate('/')}
-              className="p-2 hover:bg-white/5 rounded-xl transition-colors"
+              className="p-1.5 sm:p-2 hover:bg-white/5 rounded-xl transition-colors flex-shrink-0"
             >
-              <X className="w-6 h-6 text-white" />
+              <X className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
             </button>
           </div>
         </div>
 
         {/* Emergency Type */}
         <div className="card">
-          <h3 className="font-semibold text-white mb-4">Emergency Type</h3>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <h3 className="font-semibold text-white mb-3 sm:mb-4 text-sm sm:text-base">Emergency Type</h3>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3">
             {[
               { value: 'medical', label: 'Medical', icon: '🏥' },
               { value: 'safety', label: 'Safety', icon: '🚨' },
@@ -163,14 +217,14 @@ const SOSPage = () => {
               <button
                 key={type.value}
                 onClick={() => setEmergencyType(type.value as Alert['type'])}
-                className={`p-4 rounded-xl border-2 transition-all ${
+                className={`p-3 sm:p-4 rounded-xl border-2 transition-all ${
                   emergencyType === type.value
                     ? 'border-primary-coral bg-primary-coral/20'
                     : 'border-white/10 bg-white/5 hover:border-white/20'
                 }`}
               >
-                <div className="text-3xl mb-2">{type.icon}</div>
-                <div className="text-white font-medium">{type.label}</div>
+                <div className="text-2xl sm:text-3xl mb-1 sm:mb-2">{type.icon}</div>
+                <div className="text-white font-medium text-xs sm:text-sm">{type.label}</div>
               </button>
             ))}
           </div>
@@ -178,35 +232,35 @@ const SOSPage = () => {
 
         {/* Location */}
         <div className="card">
-          <h3 className="font-semibold text-white mb-4 flex items-center gap-2">
-            <MapPin className="w-5 h-5" />
+          <h3 className="font-semibold text-white mb-3 sm:mb-4 flex items-center gap-2 text-sm sm:text-base">
+            <MapPin className="w-4 h-4 sm:w-5 sm:h-5" />
             Your Location
           </h3>
-          <div className="h-64 rounded-xl overflow-hidden mb-4">
+          <div className="h-48 sm:h-64 rounded-xl overflow-hidden mb-3 sm:mb-4">
             <Map center={userLocation} zoom={15} />
           </div>
-          <p className="text-white/60 text-sm">
+          <p className="text-white/60 text-xs sm:text-sm break-all">
             {userLocation.lat.toFixed(6)}, {userLocation.lng.toFixed(6)}
           </p>
         </div>
 
         {/* Description */}
         <div className="card">
-          <h3 className="font-semibold text-white mb-4">Additional Details (Optional)</h3>
+          <h3 className="font-semibold text-white mb-3 sm:mb-4 text-sm sm:text-base">Additional Details (Optional)</h3>
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="input-field w-full h-24 resize-none"
+            className="input-field w-full h-20 sm:h-24 resize-none text-sm"
             placeholder="Describe your emergency..."
           />
         </div>
 
         {/* Media Upload */}
         <div className="card">
-          <h3 className="font-semibold text-white mb-4">Add Photo or Audio (Optional)</h3>
-          <div className="flex gap-3">
-            <label className="btn-secondary flex items-center gap-2 cursor-pointer">
-              <Camera className="w-5 h-5" />
+          <h3 className="font-semibold text-white mb-3 sm:mb-4 text-sm sm:text-base">Add Photo or Audio (Optional)</h3>
+          <div className="flex flex-wrap gap-2 sm:gap-3">
+            <label className="btn-secondary flex items-center gap-2 cursor-pointer text-sm">
+              <Camera className="w-4 h-4 sm:w-5 sm:h-5" />
               <span>Photo</span>
               <input
                 type="file"
@@ -217,27 +271,27 @@ const SOSPage = () => {
             </label>
             <button
               onClick={handleRecording}
-              className={`btn-secondary flex items-center gap-2 ${isRecording ? 'bg-red-500' : ''}`}
+              className={`btn-secondary flex items-center gap-2 text-sm ${isRecording ? 'bg-red-500' : ''}`}
             >
-              <Mic className="w-5 h-5" />
+              <Mic className="w-4 h-4 sm:w-5 sm:h-5" />
               <span>{isRecording ? 'Recording...' : 'Audio'}</span>
             </button>
           </div>
           {photo && (
-            <div className="mt-4 relative inline-block">
-              <img src={photo} alt="Preview" className="w-32 h-32 object-cover rounded-xl" />
+            <div className="mt-3 sm:mt-4 relative inline-block">
+              <img src={photo} alt="Preview" className="w-24 h-24 sm:w-32 sm:h-32 object-cover rounded-xl" />
               <button
                 onClick={() => setPhoto(null)}
                 className="absolute -top-2 -right-2 p-1 bg-red-500 rounded-full"
               >
-                <X className="w-4 h-4 text-white" />
+                <X className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
               </button>
             </div>
           )}
         </div>
 
         {/* Submit */}
-        <button onClick={handleSubmit} className="btn-primary w-full">
+        <button onClick={handleSubmit} className="btn-primary w-full text-sm sm:text-base py-3 sm:py-4">
           Send SOS Alert
         </button>
       </motion.div>

@@ -30,16 +30,16 @@ const Layout = ({ children }: LayoutProps) => {
     <div className={`min-h-screen ${isDark ? 'dark bg-primary-dark' : 'bg-gray-50'}`}>
       {/* Header */}
       <header className="bg-white/5 backdrop-blur-md border-b border-white/10 sticky top-0 z-50">
-        <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between h-16">
+        <div className="container mx-auto px-3 sm:px-4">
+          <div className="flex items-center justify-between h-14 sm:h-16">
             {/* Logo */}
-            <Link to="/" className="flex items-center gap-2">
-              <div className="w-10 h-10 bg-gradient-to-r from-primary-coral to-primary-magenta rounded-xl flex items-center justify-center">
-                <Shield className="w-6 h-6 text-white" />
+            <Link to="/" className="flex items-center gap-1.5 sm:gap-2">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-r from-primary-coral to-primary-magenta rounded-xl flex items-center justify-center">
+                <Shield className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
               </div>
               <div>
-                <h1 className="font-display font-bold text-lg text-white">Verified SOS</h1>
-                <p className="text-xs text-white/60 hidden md:block">Help, verified & faster</p>
+                <h1 className="font-display font-bold text-base sm:text-lg text-white">Verified SOS</h1>
+                <p className="text-[10px] sm:text-xs text-white/60 hidden sm:block">Help, verified & faster</p>
               </div>
             </Link>
 
@@ -62,19 +62,19 @@ const Layout = ({ children }: LayoutProps) => {
             </nav>
 
             {/* Actions */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1.5 sm:gap-3">
               <button
                 onClick={toggleTheme}
-                className="p-2 rounded-xl hover:bg-white/5 transition-colors"
+                className="p-1.5 sm:p-2 rounded-xl hover:bg-white/5 transition-colors"
                 aria-label="Toggle theme"
               >
-                {isDark ? <Sun className="w-5 h-5 text-white" /> : <Moon className="w-5 h-5" />}
+                {isDark ? <Sun className="w-4 h-4 sm:w-5 sm:h-5 text-white" /> : <Moon className="w-4 h-4 sm:w-5 sm:h-5" />}
               </button>
 
               {user ? (
                 <button
                   onClick={logout}
-                  className="hidden md:flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 transition-colors text-white"
+                  className="hidden md:flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 text-sm rounded-xl bg-white/5 hover:bg-white/10 transition-colors text-white"
                 >
                   <LogOut className="w-4 h-4" />
                   <span>Logout</span>
@@ -82,7 +82,7 @@ const Layout = ({ children }: LayoutProps) => {
               ) : (
                 <Link
                   to="/login"
-                  className="hidden md:flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-primary-coral to-primary-magenta text-white font-medium hover:shadow-lg transition-all"
+                  className="hidden md:flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 text-sm rounded-xl bg-gradient-to-r from-primary-coral to-primary-magenta text-white font-medium hover:shadow-lg transition-all"
                 >
                   <LogOut className="w-4 h-4" />
                   <span>Login</span>
@@ -91,10 +91,10 @@ const Layout = ({ children }: LayoutProps) => {
 
               <button
                 onClick={() => setMenuOpen(!menuOpen)}
-                className="md:hidden p-2 rounded-xl hover:bg-white/5 transition-colors"
+                className="md:hidden p-1.5 sm:p-2 rounded-xl hover:bg-white/5 transition-colors"
                 aria-label="Menu"
               >
-                <Menu className="w-6 h-6 text-white" />
+                <Menu className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
               </button>
             </div>
           </div>
